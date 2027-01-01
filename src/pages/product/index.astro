@@ -13,7 +13,7 @@ import CtaLink from '../../components/marketing/CtaLink.astro';
 import Prose from '../../components/marketing/Prose.astro';
 import Callout from '../../components/marketing/Callout.astro';
 import Faq from '../../components/marketing/Faq.astro';
-import { CHANGELOG, CTA, DOCS, RELEASE, VERSION } from '../../lib/site';
+import { CHANGELOG, CTA, DOCS, RELEASE, RELEASED, VERSION } from '../../lib/site';
 
 const panelSteps = [
   { name: 'install', command: 'npm ci', duration: '8s', width: '19%' },
@@ -144,7 +144,7 @@ const outbound = [
   >
     <Callout class="mt-12" title={`v${VERSION} is out`}>
       <p>
-        Tagged 7 September 2026.{' '}
+        Tagged {RELEASED}.{' '}
         <a class="text-primary underline underline-offset-4" href={RELEASE}>GitHub Release</a>
         {' · '}
         <a class="text-primary underline underline-offset-4" href={CHANGELOG}>Changelog</a>.

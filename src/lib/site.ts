@@ -1,8 +1,9 @@
 /**
  * Shared marketing chrome. Keep claims 2.0-true: GitHub Check Runs CI only.
  *
- * VERSION is the single source of truth for the released version. Bump it here
- * on a release; do not hardcode a tag in a page, or it goes stale silently.
+ * VERSION and RELEASED are the single source of truth for the current release.
+ * Change both here on a release; do not hardcode a tag or its date in a page,
+ * or it goes stale silently.
  */
 
 import brand from "./brand.json";
@@ -12,7 +13,8 @@ export const DOCS = "https://docs.openpreflight.xyz";
 export const REPO = "https://github.com/openpreflight/openpreflight";
 export const WEBSITE_REPO = "https://github.com/openpreflight/website";
 export const DOCS_REPO = "https://github.com/openpreflight/docs";
-export const VERSION = "2.4.0";
+export const VERSION = "2.5.1";
+export const RELEASED = "1 January 2027";
 export const RELEASE = `${REPO}/releases/tag/v${VERSION}`;
 export const CHANGELOG = `${REPO}/blob/v${VERSION}/CHANGELOG.md`;
 
