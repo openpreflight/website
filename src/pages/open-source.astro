@@ -10,7 +10,7 @@ import Callout from '../components/marketing/Callout.astro';
 import CodePanel from '../components/marketing/CodePanel.astro';
 import Prose from '../components/marketing/Prose.astro';
 import Faq from '../components/marketing/Faq.astro';
-import { DOCS, DOCS_REPO, REPO, WEBSITE_REPO, RELEASE, VERSION } from '../lib/site';
+import { DOCS, DOCS_REPO, REPO, WEBSITE_REPO, RELEASE, RELEASED, VERSION } from '../lib/site';
 
 const repos = [
   {
@@ -147,7 +147,7 @@ examples/            a sample .ci.yml
   <Section>
     <div class="grid gap-4 md:grid-cols-2">
       <Card title="Releases">
-        <strong>v{VERSION}</strong> is tagged (7 September 2026). The changelog lives
+        <strong>v{VERSION}</strong> is tagged ({RELEASED}). The changelog lives
         in the code repo. The <a class="text-primary underline underline-offset-4" href={RELEASE}>GitHub Release</a> has
         linux amd64 and arm64 binaries. Pin the published image with{' '}
         <code>OPENPREFLIGHT_VERSION={VERSION}</code>.
