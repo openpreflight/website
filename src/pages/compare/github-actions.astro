@@ -17,7 +17,7 @@ const shortVersion = [
     self: true,
   },
   {
-    want: 'A real pipeline DSL: stages, matrices, caches, artifacts, fan-out',
+    want: 'A real pipeline DSL: stages, matrices, artifacts, fan-out',
     pick: 'Woodpecker or Drone',
     self: false,
   },
@@ -86,7 +86,12 @@ const rows = [
     op: 'Shell commands you write. There is no registry.',
   },
   {
-    label: 'Matrices, caches, artifacts',
+    label: 'Dependency caches',
+    actions: 'Yes, with keys you write in the workflow.',
+    op: 'One per repo, off by default. A switch, with no keys.',
+  },
+  {
+    label: 'Matrices, artifacts',
     actions: 'Yes.',
     op: 'Out of scope.',
   },

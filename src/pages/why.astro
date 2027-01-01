@@ -21,7 +21,7 @@ const positions = [
   {
     eyebrow: 'Other end',
     title: 'A full platform',
-    body: 'Right when you need matrices, caches, and artifacts, with a control plane to operate.',
+    body: 'Right when you need matrices, artifacts, and fan-out, with a control plane to operate.',
   },
   {
     eyebrow: 'This',
@@ -53,7 +53,6 @@ const ceiling = [
   'GitHub Actions YAML',
   '<code>actions/runner</code>',
   'Matrices',
-  'Caches',
   'Artifacts',
 ];
 
@@ -86,7 +85,7 @@ const strengths = [
   },
   {
     title: 'Secrets encrypted at rest',
-    body: 'PEMs, webhook secrets, and Coolify tokens are AES-256-GCM columns.',
+    body: 'App keys, webhook secrets, and the secrets you give a repo’s jobs are AES-256-GCM columns.',
   },
   {
     title: 'Small enough to audit',
@@ -108,8 +107,8 @@ const weaknesses = [
     body: 'install, test, build. No stages, no <code>needs:</code>, no fan-out, no conditional steps.',
   },
   {
-    title: 'No caches, no artifacts',
-    body: 'Every job is a fresh shallow clone. Nothing carries between runs or moves to a later step.',
+    title: 'No artifacts',
+    body: 'Every job is a fresh shallow clone, and what it builds is deleted with it. The one thing that can carry over is an optional per-repo cache of package downloads and Go builds.',
   },
   {
     title: 'No matrices',
@@ -230,8 +229,8 @@ const weaknesses = [
   <Section badge="Contrast" title="It is a layer, not a replacement">
     <div class="mt-12 grid gap-4 md:grid-cols-2">
       <Card eyebrow="Solves orchestration" title="Hosted runners and full platforms">
-        Matrices, caches, artifacts, a marketplace, and a scheduler. openpreflight
-        does none of that, and GitHub Actions can keep doing all of it.
+        Matrices, artifacts, a marketplace, and a scheduler. openpreflight does
+        none of that, and GitHub Actions can keep doing all of it.
       </Card>
       <Card eyebrow="Solves the report" title="A worker you host">
         Clone the SHA, run install / test / build, report one Check Run. The two

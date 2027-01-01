@@ -38,7 +38,6 @@ const cannot = [
   'Stages or <code>needs:</code>',
   'Fan-out and parallel steps',
   'Conditional steps',
-  'Caches between runs',
   'Artifacts between steps',
   'Build matrices',
   'Steps that are not install / test / build',
@@ -52,6 +51,7 @@ const overrides = [
   'the timeout',
   'the install / test / build commands',
   'whether logs are shareable',
+  'whether downloaded packages are cached',
 ];
 
 const resolution = [
@@ -225,9 +225,9 @@ timeout: 15m`}
   >
     <MarkList class="mt-10" cols={3} items={cannot} mark="cross" />
     <p class="mt-10 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-      Every job is a fresh shallow clone, so nothing is carried between runs or
-      handed to a later step. If your build needs any of the above, you want a
-      pipeline engine rather than this.{' '}
+      Every job is a fresh shallow clone. A binding can keep a package
+      cache for the next run, but nothing else outlives the job. If your build
+      needs any of the above, you want a pipeline engine rather than this.{' '}
       <a class="text-primary underline underline-offset-4" href="/compare/github-actions/">the comparison</a>{' '}
       names the candidates.
     </p>
@@ -246,6 +246,20 @@ timeout: 15m`}
           question: 'What if there is nothing to run?',
           answer:
             'The check reports <strong>skipped</strong>, not failed. That is a different signal on purpose: a repo with no pipeline is not a broken build.',
+        },
+        {
+          question: 'How does a step get a token or a password?',
+          answer:
+            'Save it as a secret on the repository page. Every step sees it as an environment variable, and the log shows <code>***</code> in its place. Fork pull requests never get one.',
+          href: `${DOCS}/configure/secrets/`,
+          linkLabel: 'Secrets',
+        },
+        {
+          question: 'Does every run download its packages again?',
+          answer:
+            'By default, yes. Turn on the dependency cache for a repo and npm, Yarn 1, pip, and Go keep their downloads between its runs, and Go its build cache. All branches share one cache, and forks never touch it.',
+          href: `${DOCS}/configure/dependency-cache/`,
+          linkLabel: 'Dependency cache',
         },
         {
           question: 'How long can a run take?',

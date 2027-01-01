@@ -37,6 +37,10 @@ License: Apache-2.0
 - [Register a GitHub App](https://docs.openpreflight.xyz/configure/github-app/): Permissions and events
 - [Bindings](https://docs.openpreflight.xyz/configure/bindings/): Enable repos and branches
 - [Pipelines](https://docs.openpreflight.xyz/use/pipelines/): Job steps and `runtime:`
+- [Secrets](https://docs.openpreflight.xyz/configure/secrets/): Environment variables for a repository's jobs
+- [Dependency cache](https://docs.openpreflight.xyz/configure/dependency-cache/): Keep downloaded packages between jobs
+- [Failure webhook](https://docs.openpreflight.xyz/configure/notifications/): Slack, Discord or JSON when a job fails
+- [API tokens](https://docs.openpreflight.xyz/configure/api-tokens/): Revocable tokens for scripts
 - [API](https://docs.openpreflight.xyz/reference/api/): JSON API surface
 - [Architecture](https://docs.openpreflight.xyz/reference/architecture/): How the binary is structured
 - [Security model](https://docs.openpreflight.xyz/reference/security-model/): HMAC, encryption, trust boundaries
@@ -52,5 +56,6 @@ License: Apache-2.0
 
 - [Coolify setup](https://docs.openpreflight.xyz/deploy/coolify/): Optional Coolify inventory / install-worker
 - [Logs](https://docs.openpreflight.xyz/use/logs/): Check Run tails vs full logs
+- [Webhook deliveries](https://docs.openpreflight.xyz/operate/webhook-deliveries/): Why a push did or did not start a job
 - [Troubleshooting](https://docs.openpreflight.xyz/operate/troubleshooting/): Common failure modes
 - [ADRs](https://docs.openpreflight.xyz/reference/decisions/001-database/): Architecture decision records
