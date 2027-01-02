@@ -8,7 +8,7 @@ Every commit gets a native GitHub Check Run, written by a GitHub App you own. Th
 - Docs: https://docs.openpreflight.xyz
 - Source: https://github.com/openpreflight/openpreflight
 - License: Apache-2.0
-- Release: https://github.com/openpreflight/openpreflight/releases/tag/v2.5.1 (v2.5.1, 1 January 2027)
+- Release: https://github.com/openpreflight/openpreflight/releases/tag/v2.6.0 (v2.6.0, 2 January 2027)
 
 ## What it is
 
