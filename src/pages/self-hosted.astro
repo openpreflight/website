@@ -45,7 +45,7 @@ const state = [
   },
   {
     path: 'WORKSPACE_DIR',
-    holds: 'Per-job checkouts, deleted when the job ends.',
+    holds: 'Per-job checkouts, deleted when the job ends, and the optional dependency caches.',
     keep: 'No',
     tone: false,
   },
@@ -189,7 +189,8 @@ const operate = [
     <Callout class="mt-8" title="A backup without the key">
       <p>
         It restores your bindings and job history, but no credentials. The App
-        PEM and webhook secrets stay unreadable and have to be pasted in again.
+        PEM, webhook secrets, and repository secrets stay unreadable and have to
+        be pasted in again.
         Back both up, and back them up separately.
       </p>
     </Callout>
@@ -221,7 +222,7 @@ const operate = [
         {
           question: 'What does a restart do to a running job?',
           answer:
-            'Nothing in progress survives. There is no checkpointing. On a clean signal the job notices the cancelled context, writes itself <strong>cancelled</strong>, and is not retried on its own. On a kill it stays in progress and the next boot runs it again from the beginning, which opens a second Check Run on that commit.',
+            'Nothing in progress survives. There is no checkpointing. On a clean signal the job notices the cancelled context, writes itself <strong>cancelled</strong>, and is not retried on its own. On a kill it stays in progress and the next boot runs it again from the beginning, on the same Check Run.',
           href: `${DOCS}/operate/operations/`,
           linkLabel: 'Operations',
         },
@@ -235,14 +236,14 @@ const operate = [
         {
           question: 'How much machine does it need?',
           answer:
-            'Less than you would expect for a handful of repos, and it will not stretch further than one box. Every concurrent job holds its own checkout and its own log, so disk scales with concurrency, and there is no cap on checkout size. Size the workspace for your largest repo.',
+            'Less than you would expect for a handful of repos, and it will not stretch further than one box. Every concurrent job holds its own checkout and its own log, so disk scales with concurrency. <code>max_workspace_bytes</code> fails a job whose workspace grows past it, 1 GiB by default. Size the disk for that, times the jobs you run at once, plus 2 GiB, by default, for each repo with a dependency cache.',
           href: `${DOCS}/configure/configuration/`,
           linkLabel: 'Configuration',
         },
         {
           question: 'What cleans up after itself?',
           answer:
-            'An hourly pass prunes expired sessions, then old job rows and their log files past the retention window. Queued and running jobs are never pruned. Nothing else is cleaned up automatically.',
+            'An hourly pass prunes expired sessions, then old job rows, log files, and webhook deliveries past the retention window, then caches no repo uses. Queued and running jobs are never pruned. Nothing else is cleaned up automatically.',
           href: `${DOCS}/operate/operations/`,
           linkLabel: 'Operations',
         },

@@ -39,7 +39,7 @@ const runSteps = [
   {
     title: 'GitHub POSTs the webhook',
     detail:
-      'The check suite event arrives at <code>/webhook/{slug}</code>. The API validates it, confirms the binding is enabled, and enqueues.',
+      'The check suite event arrives at <code>/webhook/{slug}</code>. The API validates it, confirms the binding is enabled, and enqueues. A job that has to wait shows as queued on the commit.',
   },
   {
     title: 'The runner takes the job',
@@ -83,7 +83,7 @@ const surfaces = [
   },
   {
     title: 'The JSON API',
-    body: 'The same handlers answer JSON. <code>POST /api/v1/login</code> returns a bearer token; jobs can be listed, re-run, and cancelled from a script.',
+    body: 'The same handlers answer JSON. Give each script its own API token. A read-only one can list jobs; a full-access one can also start, re-run, and cancel them.',
   },
   {
     title: 'The webhook',
@@ -240,7 +240,7 @@ const outbound = [
         <p>
           A binding can override the branch list, the check name, the pipeline
           file path, the timeout, the install / test / build commands, and
-          whether logs are shareable. At run time precedence is
+          whether logs are shareable. At run time precedence is{' '}
           <strong>binding → App → settings</strong>.
         </p>
         <p>
@@ -313,7 +313,7 @@ timeout: 15m`}
         {
           question: 'What does a commit trigger?',
           answer:
-            'A check suite, and only a check suite. Never a <code>push</code> event and never <code>pull_request</code>. A suite is already scoped to one commit and one App, so it is the unit of work.',
+            'A check suite. Never a <code>push</code> event and never <code>pull_request</code>. A suite is already scoped to one commit and one App, so it is the unit of work.',
           href: `${DOCS}/reference/decisions/005-check-suite-gating/`,
           linkLabel: 'ADR 005',
         },
@@ -328,6 +328,27 @@ timeout: 15m`}
           question: 'Can it re-run a job?',
           answer:
             'Yes, from GitHub’s Re-run button or from the job page. A re-run supersedes anything still in flight for that commit and opens a fresh Check Run.',
+        },
+        {
+          question: 'Can I start a run without a push?',
+          answer:
+            'Yes. <strong>Run now</strong> on the repository page checks the newest commit of any branch in that repo, which is handy right after you bind it.',
+          href: `${DOCS}/use/runs/#run-now`,
+          linkLabel: 'Run now',
+        },
+        {
+          question: 'I pushed and nothing happened. Why?',
+          answer:
+            'The delivery log lists what GitHub sent and what the server did with each one: started a run, ignored it, and the reason. If your push is not there, GitHub never reached you.',
+          href: `${DOCS}/operate/webhook-deliveries/`,
+          linkLabel: 'Webhook deliveries',
+        },
+        {
+          question: 'Can it tell me when a run fails?',
+          answer:
+            'Yes, through one webhook for the whole server. Slack and Discord get a readable message, and any other URL gets JSON. It fires on failures and timeouts only.',
+          href: `${DOCS}/configure/notifications/`,
+          linkLabel: 'Failure webhook',
         },
       ]}
     />

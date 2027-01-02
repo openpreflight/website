@@ -8,13 +8,13 @@ Every commit gets a native GitHub Check Run, written by a GitHub App you own. Th
 - Docs: https://docs.openpreflight.xyz
 - Source: https://github.com/openpreflight/openpreflight
 - License: Apache-2.0
-- Release: https://github.com/openpreflight/openpreflight/releases/tag/v2.5.1 (v2.5.1, 1 January 2027)
+- Release: https://github.com/openpreflight/openpreflight/releases/tag/v2.6.0 (v2.6.0, 2 January 2027)
 
 ## What it is
 
 The UI, JSON API, webhook receiver, and job runner all live in a single Go binary, so there is no message broker and no separate frontend to deploy. State is one SQLite file, with secret columns AES-256-GCM encrypted at rest.
 
-Configuration happens in the web UI: register GitHub Apps, bind repos, and mint tokens without a fresh block of env vars for every installation.
+Configuration happens in the web UI: register GitHub Apps, bind repos, save secrets for their jobs, and create API tokens, without a fresh block of env vars for every installation.
 
 ## The gating model
 
@@ -41,7 +41,7 @@ None of these exists, and none of them is planned:
 
 - GitHub Actions YAML
 - `actions/runner`
-- Matrices, caches, or artifacts
+- Matrices or artifacts
 
 ## Start here
 

@@ -110,12 +110,12 @@ const stack = [
         {
           question: 'How much CPU and memory?',
           answer:
-            'Whatever your own <code>test</code> and <code>build</code> need, plus a small idle Go process. The worker itself is not the expensive part. Your pipeline is.',
+            'Whatever your own <code>test</code> and <code>build</code> need, plus a small idle Go process. The worker itself is not the expensive part. Your pipeline is. Jobs that run in Docker can have a memory and CPU limit, so one build cannot take the whole box.',
         },
         {
           question: 'How much disk?',
           answer:
-            'Enough for your largest checkout, times however many jobs you allow at once, plus the logs you keep. <a class="underline underline-offset-4" href="/self-hosted/">Self-hosted</a> has the sizing rule.',
+            'Enough for your largest checkout, times however many jobs you allow at once, plus the logs and any dependency caches you keep. <a class="underline underline-offset-4" href="/self-hosted/">Self-hosted</a> has the sizing rule.',
         },
         {
           question: 'How much history does it keep?',
@@ -147,9 +147,9 @@ const stack = [
         bindings, and settings, so decide who holds it the way you would decide
         who holds a server credential.
       </Card>
-      <Card eyebrow="For scripts" title="Bearer tokens">
-        The JSON API takes a token from a login call, so a deploy script or a
-        chat bot can list, re-run, and cancel jobs without a browser session.
+      <Card eyebrow="For scripts" title="API tokens">
+        Create one per script and revoke it on its own. A read-only token can
+        watch jobs; a full-access one can also start, re-run, and cancel them.
       </Card>
       <Card eyebrow="For everyone else" title="Log links">
         Reading a run needs an account on your instance, with one per-repo

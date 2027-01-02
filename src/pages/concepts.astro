@@ -21,7 +21,7 @@ const groups = [
       {
         id: 'check-suite',
         term: 'Check suite',
-        body: 'GitHub’s container for the runs on one commit. It is the only thing that triggers work here: never <code>push</code>, never <code>pull_request</code>. A suite is already scoped to one commit and one App.',
+        body: 'GitHub’s container for the runs on one commit. It is the only GitHub event that triggers work here: never <code>push</code>, never <code>pull_request</code>. A suite is already scoped to one commit and one App.',
         links: [{ label: 'ADR 005', href: `${DOCS}/reference/decisions/005-check-suite-gating/` }],
       },
       {
@@ -83,6 +83,18 @@ const groups = [
         links: [{ label: 'Security model', href: `${DOCS}/reference/security-model/` }],
       },
       {
+        id: 'secret',
+        term: 'Secret',
+        body: 'A value you save on a repo and its steps read as an environment variable. Encrypted at rest, hidden in logs, and never given to a fork.',
+        links: [{ label: 'Secrets', href: `${DOCS}/configure/secrets/` }],
+      },
+      {
+        id: 'dependency-cache',
+        term: 'Dependency cache',
+        body: 'Per-binding opt-in that keeps package downloads, and Go’s build cache, between one repo’s jobs. There are no cache keys.',
+        links: [{ label: 'Dependency cache', href: `${DOCS}/configure/dependency-cache/` }],
+      },
+      {
         id: 'executor',
         term: 'Executor',
         body: 'Process (default), or <code>docker run</code> when <code>runtime:</code> is set or the job is a fork PR.',
@@ -101,7 +113,7 @@ const groups = [
 
 <MarketingPage
   title="Concepts · openpreflight"
-  description="Check Run, Binding, Pipeline, GitHub App, Job, Executor, Shareable log: nouns the product uses."
+  description="Check Run, Binding, Pipeline, GitHub App, Job, Secret, Executor, Shareable log: nouns the product uses."
 >
   <PageHero
     kicker="Concepts"
@@ -176,7 +188,7 @@ const groups = [
         {
           title: 'The <b>binding</b> decides whether anything happens',
           detail:
-            'With no enabled binding for that repo, the delivery is acknowledged and then dropped, whatever its signature says.',
+            'With no enabled binding for that repo, the delivery is acknowledged and then dropped, whatever its signature says. The delivery log keeps the reason.',
         },
         {
           title: 'A <b>job</b> is queued for that <code>(app, repo, sha)</code>',
@@ -234,10 +246,6 @@ const groups = [
           {
             word: 'Artifact',
             why: 'Nothing is handed from one step to the next, or published anywhere.',
-          },
-          {
-            word: 'Cache',
-            why: 'Every job is a fresh shallow clone. Nothing is carried between runs.',
           },
           {
             word: 'Plugin',

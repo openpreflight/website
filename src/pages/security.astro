@@ -14,7 +14,7 @@ import { CTA, DOCS, REPO } from '../lib/site';
 const topics = [
   {
     title: 'Execution',
-    body: 'Steps run as a local process, or as <code>docker run --rm</code> when <code>runtime:</code> is set. Job containers drop capabilities, set <code>no-new-privileges</code>, and do not get the engine socket. Image names are allow-listed.',
+    body: 'Steps run as a local process, or as <code>docker run --rm</code> when <code>runtime:</code> is set. Job containers drop capabilities, set <code>no-new-privileges</code>, and do not get the engine socket. They have a process limit, and you can add memory and CPU limits. Image names are allow-listed.',
   },
   {
     title: 'Network',
@@ -22,20 +22,30 @@ const topics = [
   },
   {
     title: 'Secrets at rest',
-    body: 'App PEM, webhook secret, and Coolify token columns are AES-256-GCM. GET responses return a redacted marker. The key is <code>CI_SECRET_KEY</code>; rotation uses <code>CI_SECRET_KEY_OLD</code> on boot.',
+    body: 'App PEMs, webhook secrets, Coolify tokens, repository secrets, and the failure webhook URL are AES-256-GCM columns. No GET response returns a value. The key is <code>CI_SECRET_KEY</code>; rotation uses <code>CI_SECRET_KEY_OLD</code> on boot.',
   },
   {
     title: 'Job environment',
-    body: 'Job env is built from scratch: no <code>CI_SECRET_KEY</code>, no PEMs, no webhook secrets, no Coolify tokens, no installation token.',
+    body: 'Job env is built from scratch: no <code>CI_SECRET_KEY</code>, no PEMs, no webhook secrets, no Coolify tokens, no installation token. The only secrets a job sees are the ones you saved for its own repo, and the log masks them.',
   },
   {
     title: 'Fork pull requests',
-    body: 'Fork PRs are skipped by default. Opting in requires a reachable Docker engine and a <code>default_runtime</code>. Fork jobs always run in Docker.',
+    body: 'Fork PRs are skipped by default. Opting in requires a reachable Docker engine and a <code>default_runtime</code>. Fork jobs always run in Docker, with no repository secrets and no dependency cache.',
   },
   {
     title: 'Sign-in and sessions',
     body: 'Session cookies are HttpOnly, and Secure behind HTTPS. Browser writes need a CSRF token; Bearer callers skip CSRF. The database keeps only a SHA-256 of each session token, sign-in allows five attempts a minute, and a fresh instance will not create its admin without the setup token from its own log.',
     links: [{ label: 'ADR 002', href: `${DOCS}/reference/decisions/002-authentication/` }],
+  },
+  {
+    title: 'API tokens',
+    body: 'Read-only and good for 90 days unless you choose otherwise. The database keeps only a SHA-256. No token can create another token or change the password, and changing the password revokes them all.',
+    links: [{ label: 'ADR 009', href: `${DOCS}/reference/decisions/009-api-tokens/` }],
+  },
+  {
+    title: 'Dependency cache',
+    body: 'Off by default. All branches of a repo share one cache, so anyone who can push a branch can change what a later job reads from it.',
+    links: [{ label: 'ADR 008', href: `${DOCS}/reference/decisions/008-dependency-cache/` }],
   },
   {
     title: 'Shareable logs',
@@ -46,7 +56,7 @@ const topics = [
 
 <MarketingPage
   title="Security · openpreflight"
-  description="Execution, network, secrets at rest, job isolation, fork PRs, sessions, shareable logs, and how to report a vulnerability."
+  description="Execution, network, secrets at rest, job isolation, fork PRs, sessions, API tokens, shareable logs, and how to report a vulnerability."
 >
   <PageHero
     kicker="Security"
@@ -121,7 +131,8 @@ const topics = [
           items={[
             'Dropped capabilities and <code>no-new-privileges</code>',
             'An allow-listed image name',
-            'A fresh environment with none of your secrets in it',
+            'A fresh environment holding only the secrets you saved for that repo',
+            'None of those secrets when the job comes from a fork',
             'No access to the Docker engine socket',
           ]}
           mark="check"
@@ -133,8 +144,8 @@ const topics = [
   <Section badge="Keys" title="One key, and what depends on it" tone="dark">
     <Grid class="mt-12" cols={3}>
       <Card title="It encrypts the columns" tone="dark">
-        App PEMs, webhook secrets, and Coolify tokens are AES-256-GCM columns in
-        SQLite. Reads give back a redacted marker, never the value.
+        App PEMs, webhook secrets, Coolify tokens, and repository secrets are
+        AES-256-GCM columns in SQLite. No read gives back the value.
       </Card>
       <Card title="Rotation is a boot step" tone="dark">
         Set the new key, keep the old one alongside it for one start, and the
@@ -153,7 +164,7 @@ const topics = [
   <Section
     badge="Auth surface"
     title="What is reachable without a session"
-    description="Three routes are meant to be public. Everything else needs a session cookie from the UI or a bearer token from the API."
+    description="Three routes are meant to be public. Everything else needs a session cookie from the UI or a bearer token."
   >
     <div class="mt-12 overflow-hidden rounded-[1.5rem] border border-foreground/10">
       {
@@ -175,8 +186,8 @@ const topics = [
           },
           {
             route: 'Everything else',
-            who: 'Session or bearer token',
-            note: 'Browser writes additionally need a CSRF token. Bearer callers carry no ambient cookie and so skip CSRF.',
+            who: 'Session or API token',
+            note: 'A read-only token cannot write. Browser writes additionally need a CSRF token. Bearer callers carry no ambient cookie and so skip CSRF.',
           },
         ].map((row, i) => (
           <div class={`grid gap-2 p-5 sm:grid-cols-[15rem_12rem_1fr] sm:gap-6 sm:p-6 ${i > 0 ? 'border-t border-foreground/10' : ''}`}>
